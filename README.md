@@ -60,9 +60,3 @@ PYTHONPATH=python_alpha python_alpha/.venv/bin/uvicorn alpha_engine.ws_server:ap
 # 3. React/TS Trading Desk UI
 cd trading_ui && npm install && npm run dev
 ```
-
-## Resume Bullets (Tailored to Electronic Trading & Quant Dev Roles)
-
-- Engineered a C++20 price-time limit order book, zero-allocation wire-frame normalizer, and pre-trade risk engine (size, notional, net position, fat-finger collar, kill switch) achieving 183 ns p50 / 685 ns p99 order matching (3.51M ops/s) and 27 ns p50 risk checks.
-- Built a Python microstructure alpha pipeline computing Order Flow Imbalance (OFI), L2 book imbalance, and micro-price with a look-ahead-free, transaction-cost-aware vectorized backtester, DuckDB analytical store, and Airflow-compatible nightly retraining DAG.
-- Developed a React + TypeScript low-latency trading desk UI fed by a FastAPI WebSocket gateway, featuring an L2 depth ladder, RFQ pricing/execution ticket, real-time PnL/slippage/p99 latency telemetry, and liquidity-sweep anomaly alerts.
