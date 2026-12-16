@@ -1,0 +1,12 @@
+# C++ build artifacts
+cpp_engine/build/
+
+# Python
+python_alpha/.venv/
+**/__pycache__/
+.pytest_cache/
+*.duckdb
+
+# Node / Vite
+trading_ui/node_modules/
+trading_ui/dist/
