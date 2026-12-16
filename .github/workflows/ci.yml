@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cpp-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure and build C++20 engine
+        run: cmake -S cpp_engine -B cpp_engine/build -DCMAKE_BUILD_TYPE=Release && cmake --build cpp_engine/build -j
+      - name: Run unit tests and latency benchmark
+        run: |
+          ctest --test-dir cpp_engine/build --output-on-failure
+          ./cpp_engine/build/lob_bench
+
+  python-alpha:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies and run pytest
+        run: |
+          pip install -r python_alpha/requirements.txt
+          PYTHONPATH=python_alpha pytest -v python_alpha/tests
+
+  trading-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install and build React/TS UI
+        working-directory: trading_ui
+        run: npm ci && npm run build
